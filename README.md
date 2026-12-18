@@ -27,6 +27,10 @@ learning how cloud machine images actually work underneath the console.
 
 ## Architecture
 
+![iso2cloud architecture](docs/architecture.png)
+
+Text version:
+
 ```
  Ubuntu 24.04.5 ISO ──(SHA-256 verified)──┐
                                           ▼

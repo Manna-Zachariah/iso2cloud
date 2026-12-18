@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1080" width="1600" height="1080" font-family="Helvetica, Arial, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3a4450"/></marker>
+<marker id="d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7a8591"/></marker>
+</defs>
+<rect width="1600" height="1080" fill="#ffffff"/>
+<text x="40" y="52" font-size="30" font-weight="700" fill="#16202a">iso2cloud · ISO-to-multi-cloud image pipeline</text>
+<text x="40" y="82" font-size="17" fill="#5b6672">One Ubuntu 24.04.5 ISO → one cloud-ready image, built on a private cloud → deployed and verified on AWS and Azure</text>
+<rect x="40" y="110" width="230" height="64" rx="10" fill="#ffffff" stroke="#9aa5b1" stroke-width="1.5"/>
+<text x="155.0" y="138.0" font-size="16" font-weight="700" fill="#16202a" text-anchor="middle">Operator · Mac</text>
+<text x="155.0" y="160.0" font-size="13" fill="#4a5562" text-anchor="middle">Terminal + browser</text>
+<rect x="310" y="110" width="270" height="64" rx="10" fill="#ffffff" stroke="#9aa5b1" stroke-width="1.5"/>
+<text x="445.0" y="138.0" font-size="16" font-weight="700" fill="#16202a" text-anchor="middle">NEU VPN + SSH bastion</text>
+<text x="445.0" y="160.0" font-size="13" fill="#4a5562" text-anchor="middle">pextra1.coe.neu.edu (ProxyJump)</text>
+<path d="M270,142 L306,142" fill="none" stroke-width="2" stroke="#3a4450" marker-end="url(#a)"/>
+<rect x="620" y="110" width="330" height="64" rx="10" fill="#ffffff" stroke="#9aa5b1" stroke-width="1.5"/>
+<text x="785.0" y="138.0" font-size="16" font-weight="700" fill="#16202a" text-anchor="middle">GitHub · iso2cloud (MIT)</text>
+<text x="785.0" y="160.0" font-size="13" fill="#4a5562" text-anchor="middle">scripts · Autoinstall config · README</text>
+<rect x="1010" y="110" width="250" height="64" rx="10" fill="#ffffff" stroke="#9aa5b1" stroke-width="1.5"/>
+<text x="1135.0" y="138.0" font-size="16" font-weight="700" fill="#16202a" text-anchor="middle">Professor / visitors</text>
+<text x="1135.0" y="160.0" font-size="13" fill="#4a5562" text-anchor="middle">browser · login credentials</text>
+<rect x="1300" y="110" width="260" height="64" rx="10" fill="#ffffff" stroke="#9aa5b1" stroke-width="1.5"/>
+<text x="1430.0" y="138.0" font-size="16" font-weight="700" fill="#16202a" text-anchor="middle">iso2cloud.seisai.site</text>
+<text x="1430.0" y="160.0" font-size="13" fill="#4a5562" text-anchor="middle">subdomain → VM port 80</text>
+<path d="M1260,142 L1296,142" fill="none" stroke-width="2" stroke="#3a4450" marker-end="url(#a)"/>
+<rect x="30" y="215" width="1540" height="445" rx="16" fill="#eef7f0" stroke="#2f7a4a" stroke-width="2"/>
+<text x="50" y="245" font-size="17" font-weight="700" fill="#2f7a4a">NEU Pextra private cloud VM  ·  Debian 13  ·  4 vCPU / 8 GB / 92 GB  ·  nested KVM</text>
+<path d="M445,174 L445,211" fill="none" stroke-width="2" stroke="#3a4450" marker-end="url(#a)"/>
+<text x="455" y="198" font-size="13" fill="#5b6672" text-anchor="start" font-style="italic">SSH</text>
+<path d="M785,174 L785,211" fill="none" stroke-width="2" stroke="#7a8591" stroke-dasharray="7 5" marker-end="url(#d)"/>
+<text x="795" y="198" font-size="13" fill="#5b6672" text-anchor="start" font-style="italic">scp / git</text>
+<path d="M1430,174 L1430,268" fill="none" stroke-width="2" stroke="#3a4450" marker-end="url(#a)"/>
+<text x="1440" y="200" font-size="13" fill="#5b6672" text-anchor="start" font-style="italic">HTTP</text>
+<rect x="1160" y="272" width="390" height="92" rx="10" fill="#ffffff" stroke="#2f7a4a" stroke-width="1.5"/>
+<text x="1355.0" y="305.0" font-size="16" font-weight="700" fill="#16202a" text-anchor="middle">Dashboard · Nginx :80</text>
+<text x="1355.0" y="327.0" font-size="13" fill="#4a5562" text-anchor="middle">public front page + login-protected pipeline page</text>
+<text x="1355.0" y="345.0" font-size="13" fill="#4a5562" text-anchor="middle">status.json ← updated by `st` after every stage</text>
+<text x="50" y="288" font-size="14" fill="#2f7a4a" font-weight="700">Build pipeline (bash scripts, run in tmux)</text>
+<rect x="50" y="305" width="230" height="96" rx="10" fill="#ffffff" stroke="#9aa5b1" stroke-width="1.5"/>
+<text x="165.0" y="340.0" font-size="16" font-weight="700" fill="#16202a" text-anchor="middle">Ubuntu 24.04.5 ISO</text>
+<text x="165.0" y="362.0" font-size="13" fill="#4a5562" text-anchor="middle">live-server-amd64</text>
+<text x="165.0" y="380.0" font-size="13" fill="#4a5562" text-anchor="middle">SHA-256 vs official SHA256SUMS</text>
+<rect x="320" y="305" width="230" height="96" rx="10" fill="#ffffff" stroke="#9aa5b1" stroke-width="1.5"/>
+<text x="435.0" y="331.0" font-size="16" font-weight="700" fill="#16202a" text-anchor="middle">QEMU/KVM + Autoinstall</text>
+<text x="435.0" y="353.0" font-size="13" fill="#4a5562" text-anchor="middle">UEFI (OVMF) · headless</text>
+<text x="435.0" y="371.0" font-size="13" fill="#4a5562" text-anchor="middle">empty 8 GiB qcow2</text>
+<text x="435.0" y="389.0" font-size="13" fill="#4a5562" text-anchor="middle">build-image.sh</text>
+<rect x="590" y="305" width="230" height="96" rx="10" fill="#ffffff" stroke="#9aa5b1" stroke-width="1.5"/>
+<text x="705.0" y="331.0" font-size="16" font-weight="700" fill="#16202a" text-anchor="middle">Make cloud-ready</text>
+<text x="705.0" y="353.0" font-size="13" fill="#4a5562" text-anchor="middle">cloud-init: Ec2 + Azure</text>
+<text x="705.0" y="371.0" font-size="13" fill="#4a5562" text-anchor="middle">serial console · test page</text>
+<text x="705.0" y="389.0" font-size="13" fill="#4a5562" text-anchor="middle">generalize (keys, machine-id)</text>
+<rect x="860" y="305" width="230" height="96" rx="10" fill="#ffffff" stroke="#9aa5b1" stroke-width="1.5"/>
+<text x="975.0" y="331.0" font-size="16" font-weight="700" fill="#16202a" text-anchor="middle">iso2cloud.qcow2</text>
+<text x="975.0" y="353.0" font-size="13" fill="#4a5562" text-anchor="middle">local cloud-like test boot</text>
+<text x="975.0" y="371.0" font-size="13" fill="#4a5562" text-anchor="middle">12 automated checks</text>
+<text x="975.0" y="389.0" font-size="13" fill="#4a5562" text-anchor="middle">test-image.sh</text>
+<path d="M280,353.0 L316,353.0" fill="none" stroke-width="2" stroke="#3a4450" marker-end="url(#a)"/>
+<path d="M550,353.0 L586,353.0" fill="none" stroke-width="2" stroke="#3a4450" marker-end="url(#a)"/>
+<path d="M820,353.0 L856,353.0" fill="none" stroke-width="2" stroke="#3a4450" marker-end="url(#a)"/>
+<rect x="860" y="440" width="230" height="80" rx="10" fill="#ffffff" stroke="#9aa5b1" stroke-width="1.5"/>
+<text x="975.0" y="467.0" font-size="16" font-weight="700" fill="#16202a" text-anchor="middle">qemu-img convert</text>
+<text x="975.0" y="489.0" font-size="13" fill="#4a5562" text-anchor="middle">convert-image.sh</text>
+<text x="975.0" y="507.0" font-size="13" fill="#4a5562" text-anchor="middle">footer + alignment checks</text>
+<path d="M975,401 L975,436" fill="none" stroke-width="2" stroke="#3a4450" marker-end="url(#a)"/>
+<path d="M1090,480 L1355,480 L1355,368" fill="none" stroke-width="2" stroke="#7a8591" stroke-dasharray="7 5" marker-end="url(#d)"/>
+<text x="1365" y="440" font-size="13" fill="#5b6672" text-anchor="start" font-style="italic">st: stage status after every step</text>
+<rect x="420" y="560" width="330" height="74" rx="10" fill="#ffffff" stroke="#d9822b" stroke-width="1.5"/>
+<text x="585.0" y="593.0" font-size="16" font-weight="700" fill="#16202a" text-anchor="middle">RAW disk · 8 GiB</text>
+<text x="585.0" y="615.0" font-size="13" fill="#4a5562" text-anchor="middle">for AWS</text>
+<rect x="1000" y="560" width="360" height="74" rx="10" fill="#ffffff" stroke="#2f6fd0" stroke-width="1.5"/>
+<text x="1180.0" y="593.0" font-size="16" font-weight="700" fill="#16202a" text-anchor="middle">Fixed VHD · 8 GiB + 512 B footer</text>
+<text x="1180.0" y="615.0" font-size="13" fill="#4a5562" text-anchor="middle">1 MiB aligned · for Azure</text>
+<path d="M940,520 L940,540 L585,540 L585,556" fill="none" stroke-width="2" stroke="#3a4450" marker-end="url(#a)"/>
+<path d="M1010,520 L1010,540 L1180,540 L1180,556" fill="none" stroke-width="2" stroke="#3a4450" marker-end="url(#a)"/>
+<rect x="30" y="700" width="760" height="300" rx="16" fill="#fff6ec" stroke="#c46a17" stroke-width="2"/>
+<text x="770" y="730" font-size="17" font-weight="700" fill="#c46a17" text-anchor="end">AWS · us-east-1 · Learner Lab</text>
+<rect x="50" y="748" width="230" height="86" rx="10" fill="#ffffff" stroke="#9aa5b1" stroke-width="1.5"/>
+<text x="165.0" y="778.0" font-size="16" font-weight="700" fill="#16202a" text-anchor="middle">EBS Direct API</text>
+<text x="165.0" y="800.0" font-size="13" fill="#4a5562" text-anchor="middle">ebs_upload.py · boto3</text>
+<text x="165.0" y="818.0" font-size="13" fill="#4a5562" text-anchor="middle">zero blocks skipped</text>
+<rect x="305" y="748" width="200" height="86" rx="10" fill="#ffffff" stroke="#9aa5b1" stroke-width="1.5"/>
+<text x="405.0" y="778.0" font-size="16" font-weight="700" fill="#16202a" text-anchor="middle">EBS snapshot</text>
+<text x="405.0" y="800.0" font-size="13" fill="#4a5562" text-anchor="middle">SHA-256 checksum</text>
+<text x="405.0" y="818.0" font-size="13" fill="#4a5562" text-anchor="middle">verified by EBS</text>
+<rect x="530" y="748" width="240" height="86" rx="10" fill="#ffffff" stroke="#9aa5b1" stroke-width="1.5"/>
+<text x="650.0" y="778.0" font-size="16" font-weight="700" fill="#16202a" text-anchor="middle">AMI</text>
+<text x="650.0" y="800.0" font-size="13" fill="#4a5562" text-anchor="middle">registered from snapshot</text>
+<text x="650.0" y="818.0" font-size="13" fill="#4a5562" text-anchor="middle">UEFI · ENA · x86_64</text>
+<path d="M280,791 L301,791" fill="none" stroke-width="2" stroke="#3a4450" marker-end="url(#a)"/>
+<path d="M505,791 L526,791" fill="none" stroke-width="2" stroke="#3a4450" marker-end="url(#a)"/>
+<rect x="430" y="868" width="340" height="106" rx="10" fill="#ffffff" stroke="#9aa5b1" stroke-width="1.5"/>
+<text x="600.0" y="899.0" font-size="16" font-weight="700" fill="#16202a" text-anchor="middle">EC2 · t3.micro</text>
+<text x="600.0" y="921.0" font-size="13" fill="#4a5562" text-anchor="middle">security group: 22 ← build host only</text>
+<text x="600.0" y="939.0" font-size="13" fill="#4a5562" text-anchor="middle">80 ← anywhere · Elastic IP</text>
+<text x="600.0" y="957.0" font-size="13" fill="#4a5562" text-anchor="middle">SSH + cloud-init verified</text>
+<path d="M650,834 L650,864" fill="none" stroke-width="2" stroke="#3a4450" marker-end="url(#a)"/>
+<rect x="50" y="868" width="340" height="106" rx="10" fill="#ecfdf3" stroke="#15803d" stroke-width="1.5"/>
+<text x="220.0" y="908.0" font-size="16" font-weight="700" fill="#16202a" text-anchor="middle">Test page</text>
+<text x="220.0" y="930.0" font-size="13" fill="#4a5562" text-anchor="middle">“Booted from my custom image”</text>
+<text x="220.0" y="948.0" font-size="13" fill="#4a5562" text-anchor="middle">Cloud: aws</text>
+<path d="M430,921 L394,921" fill="none" stroke-width="2" stroke="#3a4450" marker-end="url(#a)"/>
+<path d="M585,634 L585,672 L165,672 L165,744" fill="none" stroke-width="2" stroke="#3a4450" marker-end="url(#a)"/>
+<text x="177" y="693" font-size="13" fill="#5b6672" text-anchor="start" font-style="italic">EBS Direct API upload (HTTPS)</text>
+<rect x="810" y="700" width="760" height="300" rx="16" fill="#eef4fd" stroke="#2f6fd0" stroke-width="2"/>
+<text x="1550" y="730" font-size="17" font-weight="700" fill="#2f6fd0" text-anchor="end">Microsoft Azure · northcentralus</text>
+<rect x="830" y="748" width="230" height="86" rx="10" fill="#ffffff" stroke="#9aa5b1" stroke-width="1.5"/>
+<text x="945.0" y="778.0" font-size="16" font-weight="700" fill="#16202a" text-anchor="middle">AzCopy upload</text>
+<text x="945.0" y="800.0" font-size="13" fill="#4a5562" text-anchor="middle">SAS URL · page blob</text>
+<text x="945.0" y="818.0" font-size="13" fill="#4a5562" text-anchor="middle">8,589,935,104 bytes</text>
+<rect x="1085" y="748" width="200" height="86" rx="10" fill="#ffffff" stroke="#9aa5b1" stroke-width="1.5"/>
+<text x="1185.0" y="778.0" font-size="16" font-weight="700" fill="#16202a" text-anchor="middle">Managed disk</text>
+<text x="1185.0" y="800.0" font-size="13" fill="#4a5562" text-anchor="middle">upload-type Upload</text>
+<text x="1185.0" y="818.0" font-size="13" fill="#4a5562" text-anchor="middle">sized to the VHD</text>
+<rect x="1310" y="748" width="240" height="86" rx="10" fill="#ffffff" stroke="#9aa5b1" stroke-width="1.5"/>
+<text x="1430.0" y="778.0" font-size="16" font-weight="700" fill="#16202a" text-anchor="middle">Managed image</text>
+<text x="1430.0" y="800.0" font-size="13" fill="#4a5562" text-anchor="middle">Generation 2 (UEFI)</text>
+<text x="1430.0" y="818.0" font-size="13" fill="#4a5562" text-anchor="middle">Linux</text>
+<path d="M1060,791 L1081,791" fill="none" stroke-width="2" stroke="#3a4450" marker-end="url(#a)"/>
+<path d="M1285,791 L1306,791" fill="none" stroke-width="2" stroke="#3a4450" marker-end="url(#a)"/>
+<rect x="1210" y="868" width="340" height="106" rx="10" fill="#ffffff" stroke="#9aa5b1" stroke-width="1.5"/>
+<text x="1380.0" y="899.0" font-size="16" font-weight="700" fill="#16202a" text-anchor="middle">VM · Standard_B2ats_v2</text>
+<text x="1380.0" y="921.0" font-size="13" fill="#4a5562" text-anchor="middle">NSG: 22 ← build host only</text>
+<text x="1380.0" y="939.0" font-size="13" fill="#4a5562" text-anchor="middle">80 ← anywhere · public IP</text>
+<text x="1380.0" y="957.0" font-size="13" fill="#4a5562" text-anchor="middle">SSH + cloud-init verified</text>
+<path d="M1430,834 L1430,864" fill="none" stroke-width="2" stroke="#3a4450" marker-end="url(#a)"/>
+<rect x="830" y="868" width="340" height="106" rx="10" fill="#ecfdf3" stroke="#15803d" stroke-width="1.5"/>
+<text x="1000.0" y="908.0" font-size="16" font-weight="700" fill="#16202a" text-anchor="middle">Test page</text>
+<text x="1000.0" y="930.0" font-size="13" fill="#4a5562" text-anchor="middle">“Booted from my custom image”</text>
+<text x="1000.0" y="948.0" font-size="13" fill="#4a5562" text-anchor="middle">Cloud: azure</text>
+<path d="M1210,921 L1174,921" fill="none" stroke-width="2" stroke="#3a4450" marker-end="url(#a)"/>
+<path d="M1180,634 L1180,672 L945,672 L945,744" fill="none" stroke-width="2" stroke="#3a4450" marker-end="url(#a)"/>
+<text x="957" y="693" font-size="13" fill="#5b6672" text-anchor="start" font-style="italic">AzCopy upload (HTTPS)</text>
+<line x1="40" y1="1040" x2="80" y2="1040" stroke="#3a4450" stroke-width="2" marker-end="url(#a)"/>
+<text x="90" y="1045" font-size="14" fill="#4a5562">image / data flow</text>
+<line x1="250" y1="1040" x2="290" y2="1040" stroke="#7a8591" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#d)"/>
+<text x="300" y="1045" font-size="14" fill="#4a5562">control, status, source</text>
+<text x="1560" y="1045" font-size="14" fill="#4a5562" text-anchor="end">Same image (built once) boots on both clouds · each server reports its cloud on its test page</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo1N2MzOWZjYi0wOTkzLTRjODctYTlhNC1hZjZlNzcyZjlmMTcAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaFMG7svKyDMFtna/gk484ZsAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDowZTE5YjE2Zi02YTlhLTQ2NDItOTcyZC1iZmIzMTI3MTMzY2NscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoyaW5l3OZFl/N+xDDBx3hggAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggoMcHisN1IflUCot55y4w8/ryapH/3pPLCvLeL24l4r6kZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaIJOJKRdkIrkcW4NeMiqu68AAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYILvEPpHo8yBzy2zp40HmBm8nfRq8rXMIMPT7rRYalbhXZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GTvRZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjU3YzM5ZmNiLTA5OTMtNGM4Ny1hOWE0LWFmNmU3NzJmOWYxNy9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjU5ODI5OTgyLTUxZjEtNGFmOS1iNTVmLTBlZGFhN2M1MjJhOHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCCgxweKw3Uh+VQKi3nnLjDz+vJqkf/ek8sK8t4vbiXivqJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggLV0Rlilty0h1m58ZIalKSaOPq1dHEWJ7GRCRp37x97uiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgg/aMpAVMrpyotRCV+u87SzO3WnnGoZsSg4/1U2tYDavJ0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQFjcpNE56GqWy6w7w3OUEoQyDDb66JR205Uv2j+9UrN79+7qK9L4yoge26LouO7MGW+1KFEqgbIq0uMioaEIo0g=</c2pa:manifest></metadata></svg>
