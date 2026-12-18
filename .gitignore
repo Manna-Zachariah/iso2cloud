@@ -1,0 +1,12 @@
+# Large build outputs and local state - never commit
+build/
+iso/
+venv/
+azvenv/
+*.qcow2
+*.raw
+*.vhd
+*.iso
+*.env
+bin/
+__pycache__/

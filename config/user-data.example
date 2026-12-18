@@ -1,0 +1,27 @@
+#cloud-config
+autoinstall:
+  version: 1
+  locale: en_US.UTF-8
+  keyboard:
+    layout: us
+  timezone: UTC
+  storage:
+    layout:
+      name: direct
+  identity:
+    hostname: iso2cloud
+    username: ubuntu
+    password: "<random hash generated at build time - password is locked>"
+  ssh:
+    install-server: true
+    allow-pw: false
+  packages:
+    - cloud-init
+    - cloud-guest-utils
+    - nginx
+  updates: security
+  shutdown: poweroff
+  late-commands:
+    - 'echo <base64 of config/finalize.sh> | base64 -d > /target/root/iso2cloud-finalize.sh'
+    - 'curtin in-target --target=/target -- bash /root/iso2cloud-finalize.sh'
+    - 'rm -f /target/root/iso2cloud-finalize.sh'
